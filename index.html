@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="fechado">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a2150">
+<title>Para Julieli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noite: #1a2150;
+  --ameixa: #6b4276;
+  --pinheiro: #1f5e4e;
+  --ambar: #ffcd6b;
+  --neve: #e6ebfb;
+  --tinta: #232a55;
+  --coral: #d8434e;
+  --chao: 18svh;
+  --titulo: "Young Serif", Georgia, serif;
+  --texto: "Shantell Sans", "Segoe Print", "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--noite); }
+html.fechado { overflow: hidden; }
+body { font: 400 1.125rem/1.6 var(--texto); color: var(--neve); overflow-x: clip; }
+h1, h2 { font-family: var(--titulo); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 4px; border-radius: 8px; }
+
+/* Cenário fixo: céu, casinha, árvore e neve ficam atrás da história */
+#cena { position: fixed; inset: 0; background: linear-gradient(var(--noite) 20%, #3d3468 62%, var(--ameixa) 88%); }
+#neve { position: absolute; inset: 0; width: 100%; height: 100%; }
+#arvore { position: absolute; left: 50%; bottom: calc(var(--chao) * .62); height: min(66svh, 128vw); transform: translateX(-50%); overflow: visible; }
+#casinha { position: absolute; left: 4%; bottom: calc(var(--chao) * .8); width: 74px; }
+#casinha .janela { fill: #2a2c55; transition: fill 1.5s; }
+#casinha.acesa .janela { fill: var(--ambar); }
+.luz circle { transition: opacity .9s, fill .9s; }
+.luz .halo { opacity: 0; }
+.luz .bulbo { fill: #3c7566; }
+.luz.acesa .halo { opacity: .55; }
+.luz.acesa .bulbo { fill: var(--cor); }
+#estrela { fill: #48638a; transition: fill 1.5s; }
+#brilho { opacity: 0; transition: opacity 2s; }
+.enfeite { opacity: 0; }
+.enfeite.preso { opacity: 1; animation: pendulo 2.6s ease-out; }
+@keyframes pendulo { 0% { rotate: 16deg } 22% { rotate: -11deg } 45% { rotate: 7deg } 68% { rotate: -4deg } 86% { rotate: 1.5deg } 100% { rotate: 0deg } }
+.voando { position: fixed; z-index: 3; border-radius: 50%; object-fit: cover; border: 2px solid var(--ambar); pointer-events: none; }
+.completa #estrela { fill: var(--ambar); }
+.completa #brilho { opacity: 1; }
+.completa .luz .halo { animation: piscar 2.6s infinite alternate ease-in-out; animation-delay: var(--atraso); }
+@keyframes piscar { from { opacity: .7 } to { opacity: .2 } }
+
+/* Chão com os gatos: passa na frente dos cartões */
+#frente { position: fixed; inset: auto 0 0; height: var(--chao); z-index: 2; pointer-events: none; }
+#frente > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gato { position: absolute; left: 0; padding: 0; width: 62px; pointer-events: auto; will-change: transform; }
+.gato svg { display: block; width: 100%; overflow: visible; }
+.gato .nome { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; padding: 0 .6em; border-radius: 1em; background: var(--tinta); color: #fff; font-size: .85rem; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .4s; }
+.gato.mostra .nome { opacity: 1; }
+
+.pelo { fill: var(--pelo); }
+.orelha { fill: var(--orelha, var(--pelo)); }
+.pata { fill: var(--pata, var(--pelo)); }
+.longe { fill: color-mix(in srgb, var(--pata, var(--pelo)) 82%, #1a2150); }
+.mascara { fill: var(--mascara, transparent); }
+.focinho { fill: var(--focinho, #e58a97); }
+.listras { fill: none; stroke: var(--listras, transparent); stroke-width: 2.4; stroke-linecap: round; }
+.tigrado { fill: none; stroke: var(--tigrado, transparent); stroke-width: 3.5; stroke-linecap: round; }
+.lingua { fill: var(--lingua, transparent); }
+.coleira { fill: none; stroke: var(--coleira, transparent); stroke-width: 4; stroke-linecap: round; }
+.detalhe { fill: var(--detalhe); }
+.boca { fill: var(--boca, var(--detalhe)); }
+.olho { fill: var(--olhos); }
+.rabo { fill: none; stroke: var(--rabo, var(--pelo)); stroke-width: 8; stroke-linecap: round; animation: rabo 1.8s infinite alternate ease-in-out; }
+.rabo.cheio { fill: var(--rabo, var(--pelo)); stroke-width: 1; }
+.andando .rabo { transform-origin: 24px 46px; }
+.sentado .rabo { transform-origin: 40px 80px; }
+@keyframes rabo { from { rotate: -7deg } to { rotate: 9deg } }
+.perna { transform-box: fill-box; transform-origin: 50% 0; animation: passo .56s infinite alternate ease-in-out; }
+.perna.b { animation-direction: alternate-reverse; }
+@keyframes passo { from { rotate: -22deg } to { rotate: 22deg } }
+.gato .sentado, .gato.parado .andando { display: none; }
+.gato.parado .sentado { display: inline; }
+
+/* História */
+/* o clip evita que etiqueta balançando ou gato chegando alargue a página no celular */
+main, #frente { overflow-x: clip; }
+main { position: relative; z-index: 1; padding: 0 1.25rem 34svh; display: grid; justify-items: center; }
+#inicio { min-height: 100svh; padding-top: 11svh; max-width: 24rem; text-align: center; }
+#inicio { transition: opacity 1.2s .8s; }
+.fechado #inicio { opacity: 0; }
+#inicio h1:focus { outline: none; }
+#inicio h1 { font-size: clamp(2.3rem, 10vw, 3.4rem); margin-bottom: 1rem; text-shadow: 0 2px 18px var(--noite); }
+#inicio p { text-shadow: 0 1px 10px var(--noite), 0 0 4px var(--noite); }
+
+/* Cada lembrança é uma etiqueta de presente */
+.passo { width: min(100%, 25rem); margin-bottom: 44svh; transform-origin: 50% -30px; }
+.etiqueta {
+  padding: 3.6rem 1.5rem 1.7rem; color: var(--tinta); background: #f6f8ff;
+  clip-path: polygon(3.2rem 0, calc(100% - 3.2rem) 0, 100% 3.2rem, 100% 100%, 0 100%, 0 3.2rem);
+  -webkit-mask: radial-gradient(circle at 50% 1.7rem, #0000 .6rem, #000 .65rem);
+  mask: radial-gradient(circle at 50% 1.7rem, #0000 .6rem, #000 .65rem);
+}
+.gatinho .etiqueta { background: #ffe2a3; }
+.passo.visto { animation: balanco 1.5s ease-out; }
+@keyframes balanco { 0% { rotate: -5deg } 35% { rotate: 3deg } 65% { rotate: -1.5deg } 100% { rotate: 0deg } }
+.etiqueta h2 { font-size: 1.75rem; margin-bottom: .5rem; }
+.etiqueta p + p { margin-top: .9em; }
+.etiqueta .data { font-weight: 600; color: #b02a38; }
+.foto { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; margin-bottom: 1.2rem; background: #cfd8f3; }
+.retrato { width: 58%; margin: 0 auto 1rem; }
+.retrato svg { display: block; width: 100%; }
+
+#contador { font-family: var(--titulo); font-size: 1.35rem; line-height: 1.35; font-variant-numeric: tabular-nums; margin: .8rem 0; }
+#contador b { font-weight: 400; font-size: 2.5rem; color: #b02a38; }
+#carta { cursor: pointer; }
+#carta .falta { color: transparent; }
+#fim { margin-bottom: 0; text-align: center; }
+#fim div { min-height: 58svh; } /* no fim da página sobra só o título e a árvore inteira */
+#fim h2 { font-size: clamp(2.3rem, 10vw, 3.4rem); margin-bottom: .8rem; text-shadow: 0 2px 18px var(--noite); }
+#fim p { text-shadow: 0 1px 10px var(--noite), 0 0 4px var(--noite); }
+#fim .foto { aspect-ratio: 4 / 5; border: 10px solid #f6f8ff; margin-bottom: 40svh; }
+
+#som { position: fixed; z-index: 3; top: .8rem; right: .8rem; padding: .45rem 1rem; border-radius: 2rem; background: var(--tinta); font-size: .95rem; }
+
+/* Presente da abertura */
+#abertura { position: fixed; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; background: #1a2150e0; transition: opacity 1s .9s, visibility 0s 1.9s; }
+#presente { display: grid; justify-items: center; gap: 1.2rem; padding: 1rem; }
+#presente svg { width: min(70vw, 300px); overflow: visible; }
+#presente strong { font: 400 1.9rem var(--titulo); }
+#tampa { transition: transform 1s cubic-bezier(.3, 1.4, .5, 1), opacity .5s .5s; transform-origin: 40px 110px; }
+#clarao { opacity: 0; transform-origin: 150px 130px; transform: scale(.2); transition: transform 1.4s, opacity .5s; }
+html:not(.fechado) #abertura { opacity: 0; visibility: hidden; }
+html:not(.fechado) #tampa { transform: translate(-30px, -130px) rotate(-28deg); opacity: 0; }
+html:not(.fechado) #clarao { opacity: 1; transform: scale(3); }
+
+@media (min-width: 900px) {
+  main { justify-items: start; padding-left: 11vw; }
+  #inicio { text-align: left; max-width: 30rem; padding-top: 24svh; }
+  #fim { text-align: left; }
+  #arvore { left: 69%; height: 74svh; }
+  #casinha { left: 44%; width: 100px; }
+  .gato { width: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="cena" aria-hidden="true">
+  <svg id="casinha" viewBox="0 0 100 90">
+    <path d="M72 14h11v24H72z" fill="#231f49"/>
+    <path d="M50 8 98 46H2z" fill="#231f49"/>
+    <path d="M12 44h76v46H12z" fill="#2f2a5b"/>
+    <path class="janela" d="M23 54h20v18H23z"/>
+    <path d="M58 56h17v34H58z" fill="#231f49"/>
+  </svg>
+  <svg id="arvore" viewBox="0 0 400 560"></svg>
+  <canvas id="neve"></canvas>
+</div>
+
+<main id="historia">
+  <section id="inicio">
+    <h1 tabindex="-1">Julieli, essa é a nossa história</h1>
+    <p>Desça devagar. A cada lembrança, uma parte da árvore se acende.</p>
+  </section>
+</main>
+
+<div id="frente">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 26C18 4 34 8 52 18S84 30 100 12V100H0z" fill="#a3b2e0"/>
+    <path d="M0 40C22 26 40 34 60 38S88 30 100 36V100H0z" fill="#bccaf0"/>
+  </svg>
+</div>
+
+<button id="som" hidden>Pausar música</button>
+<audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+
+<div id="abertura">
+  <button id="presente">
+    <svg viewBox="0 0 300 270" aria-hidden="true">
+      <defs><radialGradient id="g-clarao"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#ffcd6b" stop-opacity="0"/></radialGradient></defs>
+      <path d="M45 118h210v142H45z" fill="#d8434e"/>
+      <path d="M133 118h34v142h-34z" fill="#ffcd6b"/>
+      <circle id="clarao" cx="150" cy="130" r="120" fill="url(#g-clarao)"/>
+      <g id="tampa">
+        <path d="M32 82h236v42H32z" fill="#b8303c"/>
+        <path d="M133 82h34v42h-34z" fill="#f0b84c"/>
+        <path d="M150 82C96 84 72 58 84 34s54-6 66 48zM150 82c54 2 78-22 66-48s-54-6-66 48z" fill="#ffcd6b"/>
+        <path d="M150 82c-26-2-46-14-42-28s32 0 42 28zM150 82c26-2 46-14 42-28s-32 0-42 28z" fill="#d99a35"/>
+        <circle cx="150" cy="80" r="12" fill="#f0b84c"/>
+      </g>
+    </svg>
+    <strong>Para Julieli</strong>
+    <span>Toque para abrir</span>
+  </button>
+</div>
+
+<script>
+/* ============ TEXTOS, FOTOS E CORES: é só mexer aqui ============
+   Se uma foto ainda não existir na pasta "fotos", o cartão aparece sem ela
+   (nos gatos, entra o desenho no lugar). */
+
+// "peludo: true" dá pelo comprido e "coroa: true" dá a coroa.
+// Gato sem "cores" usa este tom neutro. Cada gato pode ter:
+// pelo, detalhe (peito e boca), boca (se for diferente do peito), olhos, orelha, pata, rabo, mascara, focinho, listras (testa), tigrado (corpo), lingua, coleira
+const NEUTRO = { pelo: '#8a90b8', detalhe: '#b4b9d8', olhos: '#1d2347' };
+
+const historia = [
+  { titulo: 'Uma casa qualquer', texto: ['Antes mesmo de saber o seu nome, passei na frente de uma casa qualquer. Por bobeira, coisa de criança sem nada para fazer, fiquei imaginando como seria a minha vida com a menina que morasse ali.', 'Era só uma brincadeira. Até eu descobrir que a menina daquela casa era você.', 'Gosto de pensar que o meu coração chegou antes de mim.'] },
+  { titulo: 'Primeiro ano do ensino médio', foto: 'escola.jpg', texto: ['Um dia, você veio conversar comigo pela primeira vez, e o meu mundo mudou de lugar.', 'Tem gente que não acredita em paixão à primeira vista. É porque não estava lá quando você chegou.', 'Você só veio puxar conversa. Eu já estava apaixonado.'] },
+  { titulo: 'O primeiro beijo', data: '27 de novembro de 2009, lá pelas 22 horas', foto: 'namoro.jpg', texto: ['O meu primeiro beijo na vida foi com você. Naquela noite, entrei em casa tão feliz que nem cabia em mim.', 'É dessa hora que eu conto o nosso começo. Muita coisa mudou de lá para cá, mas aquele menino entrando em casa feliz ainda mora aqui dentro. E ainda é todo seu.'] },
+  { titulo: 'Casados', data: '', foto: 'casamento.jpg', texto: ['Depois de um bom tempo de namoro, a sua vida e a minha viraram uma só.', 'O nosso primeiro lar foi a casa dos fundos da minha vó. Era pequena, e a gente reformou o que podia.', 'Não tinha luxo, mas tinha você. Foi ali que eu entendi que lar não é o tamanho da casa. É com quem a gente mora nela.'] },
+
+  { gato: 'Snow', cores: { pelo: '#ffffff', detalhe: '#f3eef0', olhos: '#6f8fc4', orelha: '#f6cfd0', coleira: '#23232e' }, texto: ['Pouco tempo depois, chegou o nosso primeiro gatinho, todo branquinho, para dividir aquela casinha com a gente.', 'Éramos dois e viramos três. Foi assim que a nossa família começou.'] },
+  { gato: 'Lady', coroa: true, cores: { pelo: '#cdb99c', detalhe: '#efe2c8', boca: '#a59586', olhos: '#9cc6ec', orelha: '#5e5452', pata: '#857669', rabo: '#665b56', mascara: '#7c6f66', focinho: '#38312f' }, texto: ['O Snow foi filho único por mais ou menos um mês. Aí a Lady apareceu debaixo de um móvel da nossa varanda, num lugar onde não tinha como ela ter entrado.', 'A gente nem estava procurando. Foi Deus que colocou ela ali, para cuidar de nós e do Snow.', 'Ela levou a missão tão a sério que até hoje é quem comanda a casa.'] },
+
+  { titulo: 'Santos', foto: 'santos.jpg', texto: ['Depois de um bom tempo no Guarujá, fomos para um apartamento em Santos, para você ficar mais perto do trabalho. Eu rodava a cidade de Uber.', 'Cidade nova, casa nova, rotina nova. De tudo o que a gente levou na mudança, o mais importante cabia num abraço.'] },
+  { titulo: 'A gente se escolheu de novo', texto: ['Nem todo trecho do nosso caminho foi fácil. Teve um tempo em que a gente precisou se reencontrar.', 'Mas amor não é só o que acontece à primeira vista. É também olhar de novo, depois de tudo, e escolher ficar.', 'A gente escolheu. E eu escolheria você outra vez, e outra, e quantas fossem.'] },
+  { titulo: 'Campo Grande', foto: 'campo-grande.jpg', texto: ['Viemos recomeçar a vida aqui, e já vai fazer três anos.', 'Aqui eu vi você brilhar. Você cresceu no trabalho até virar supervisora, e eu fico bobo de orgulho cada vez que penso nisso.', 'E, quando eu mais precisei, você segurou a minha mão. O nosso recomeço deu certo porque foi com você.', 'Só uma coisa saiu do controle: a quantidade de gatos.'] },
+
+  { gato: 'Charlie', peludo: true, segue: 'Jade', cores: { pelo: '#eadcc6', detalhe: '#fffaf2', olhos: '#3f78bd', orelha: '#c9b69c', pata: '#fffaf2', rabo: '#a89077', listras: '#86705c' }, texto: ['Ele estava com diarreia e ia ficar só até melhorar. O clássico golpe do lar temporário.', 'Ele melhorou, mas aí a gente já estava apaixonado. Se apaixonar de primeira é coisa nossa.'] },
+  { gato: 'Jade', cores: { pelo: '#d8c19c', detalhe: '#f6ecd9', boca: '#2e211c', olhos: '#8db4e2', orelha: '#33251f', pata: '#5a4232', rabo: '#33251f', mascara: '#4a3529', focinho: '#120d0c' }, texto: ['A Jade chegou, e o Charlie se apegou tanto a ela que parecia um pai.', 'Quem é que ia ter coragem de separar os dois? A gente é que não. Onde tem amor assim, a gente deixa ficar.'] },
+  { gato: 'Milady', cores: { pelo: '#ab8055', detalhe: '#f2e5d3', olhos: '#e0c04c', orelha: '#8d6a50', rabo: '#6b4a30', focinho: '#6e4336', listras: '#4b3423', tigrado: '#7a5636', lingua: '#e5506b' }, texto: ['A nossa guerreirinha. Teve os filhotes aqui, mas continuava saindo para a rua, e a rua foi cruel com ela.', 'Ela foi entubada, e quase a perdemos. Então nós dois fizemos uma promessa: se ela sobrevivesse, ia morar com a gente.', 'Ela lutou, e nós cumprimos. Nessas horas eu vejo o tamanho do seu coração, e me apaixono de novo.'] },
+  { titulo: 'Cody e Naomi', foto: 'cody-naomi.jpg', gatos: [
+      { gato: 'Cody', cores: { pelo: '#a08a6e', detalhe: '#dfceb2', olhos: '#d3da74', orelha: '#c3a791', rabo: '#57493b', focinho: '#d98a7a', listras: '#3f352c', tigrado: '#54473a' } },
+      { gato: 'Naomi', cores: { pelo: '#86765f', detalhe: '#d5c4a8', olhos: '#d3da74', orelha: '#a08b7a', rabo: '#463b31', focinho: '#d98a7a', listras: '#352c25', tigrado: '#463b31' } },
+    ], texto: ['Conseguimos doar alguns dos filhotes da Milady. Mas o Cody e a Naomi foram ficando, ficando, e ficaram.', 'Ainda bem. A mãe tem os filhos por perto, e nós temos mais dois amores em casa.'] },
+  { titulo: 'Lupita e Lalo', foto: 'lupita-lalo.jpg', gatos: [
+      { gato: 'Lupita', apelido: 'Pepita', cores: { pelo: '#dcd1c5', detalhe: '#fdfaf6', boca: '#d3c7bb', olhos: '#7f9dd6', orelha: '#a08f84', pata: '#fdfaf6', rabo: '#8d8078', mascara: '#b8aa9e', focinho: '#a9796a', listras: '#887b71' } },
+      { gato: 'Lalo', segue: 'Lupita', cores: { pelo: '#d3c5b6', detalhe: '#f1e9e0', boca: '#d6cabe', olhos: '#8fb8dc', orelha: '#8a7b73', pata: '#e3d9ce', rabo: '#6f6058', mascara: '#b8a99c', focinho: '#6d5249', listras: '#4f4540', tigrado: '#a08d7e' } },
+    ], texto: ['A Lupita apareceu uma noite, sozinha. Eu e meu pai saímos para procurar a mãezinha dela, mas quem a gente encontrou foi o irmão, o Lalo.', 'Saímos atrás de uma mãe e voltamos com mais um filho. O que são só mais dois gatos, né?'] },
+  { gato: 'Zelda', apelido: 'Bolita', cores: { pelo: '#f3e6da', detalhe: '#fdf7f0', olhos: '#6f9be0', orelha: '#a98f7c', rabo: '#a58f7d', focinho: '#a8695a', listras: '#ad978a' }, texto: ['Largaram a Zelda na frente da nossa casa. Quem deixou não sabia, mas escolheu a porta certa.', 'Eu gosto de chamar de Bolita. Você, nem tanto. Mas aposto que está sorrindo agora.'] },
+  { gato: 'Sushi', cores: { pelo: '#98928a', detalhe: '#e6dccd', olhos: '#b9c49a', orelha: '#b08a7a', rabo: '#625d59', focinho: '#7d574b', listras: '#46413e', tigrado: '#5a5450' }, texto: ['A caçula, a última a chegar. Por enquanto.', 'Porque, se tem uma coisa que eu aprendi com você, é que no nosso coração sempre cabe mais um.'] },
+];
+
+const carta = [
+  'Meu amor,',
+  'este presente não veio de uma loja. Fiz com o que tenho de mais valioso: a nossa história.',
+  'Quando eu era menino e imaginei a vida com a menina daquela casa, não imaginei nem metade. Não imaginei a casinha dos fundos, as mudanças, os recomeços, nem onze gatos mandando na gente.',
+  'Também não imaginei que, nos meus dias mais difíceis, seria você a me segurar. Você cuida de mim, cuida dos nossos bichinhos e ainda brilha no seu trabalho. Eu vejo tudo isso, mesmo nos dias em que não consigo dizer.',
+  'Obrigado por não soltar a minha mão. Obrigado por ser o meu lar em todas as cidades onde a gente morou.',
+  'Se eu pudesse voltar àquela rua, diria para aquele menino: é ela mesmo. E vai ser muito melhor do que você está imaginando.',
+  'Eu te amo. Ontem, hoje e em todos os Natais que ainda vêm.',
+  'Com amor, Fabio',
+];
+
+// 27 de novembro de 2009, 22h (o mês começa em 0)
+const PRIMEIRO_BEIJO = new Date(2009, 10, 27, 22);
+
+/* ============ Daqui para baixo é o funcionamento ============ */
+const $ = s => document.querySelector(s);
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sorteio = (a, b) => a + Math.random() * (b - a);
+
+/* Desenho dos gatos (olhando para a direita) */
+// contorno de pelo comprido: uma elipse com mechas em volta
+const mechas = (cx, cy, rx, ry, n, tam, giro = 0) => {
+  const ponto = (a, mais) => {
+    const x = Math.cos(a) * (rx + mais), y = Math.sin(a) * (ry + mais), c = Math.cos(giro), s = Math.sin(giro);
+    return `${(cx + x * c - y * s).toFixed(1)} ${(cy + x * s + y * c).toFixed(1)}`;
+  };
+  const passo = 2 * Math.PI / n;
+  let d = `M${ponto(0, 0)}`;
+  for (let i = 0; i < n; i++) d += `Q${ponto((i + .25) * passo, tam * .7)} ${ponto((i + .75) * passo, tam)}L${ponto((i + 1) * passo, 0)}`;
+  return d + 'z';
+};
+const cabeca = ({ coroa, peludo }) => `
+  <path class="orelha" d="M80 24 81 3 95 15zM97 14 109 3 110 25z"/>
+  ${peludo ? `<path class="pelo" d="${mechas(94, 32, 17.5, 16, 15, 5)}"/>` : ''}<circle class="pelo" cx="95" cy="30" r="17"/>
+  <path class="coleira" d="M80 41Q88 50 101 47"/>
+  <ellipse class="mascara" cx="100" cy="32" rx="9" ry="10.5"/>
+  <path class="listras" d="M91 15v6M96.500 14v7M102 15.500v6M80 30h5"/>
+  <ellipse class="boca" cx="104" cy="37" rx="7.5" ry="5.5"/>
+  <ellipse class="olho" cx="92" cy="28" rx="2.5" ry="3.4"/><ellipse class="olho" cx="105" cy="28" rx="2.5" ry="3.4"/>
+  <path d="M92 26v4M105 26v4" stroke="#1d1a26" stroke-width="2" stroke-linecap="round"/>
+  <path class="lingua" d="M102.500 39h5v4a2.500 2.500 0 0 1-5 0z"/>
+  <path class="focinho" d="M102 33h6l-3 3z"/>
+  ${coroa ? '<path d="M85 13 83-3l7 6 5-9 5 9 7-6-2 16z" fill="#ffcd6b"/>' : ''}`;
+const sentado = g => `<g class="sentado">
+  <path class="rabo" d="M40 80C22 86 10 78 14 62"/>${g.peludo ? `<path class="rabo cheio" d="${mechas(17, 69, 8, 17, 13, 5, -.35)}"/><path class="pelo" d="${mechas(59, 63, 27, 22, 20, 6)}"/>` : ''}
+  <path class="pelo" d="M36 86C24 62 44 38 66 38 86 38 86 62 84 86z"/>
+  <path class="tigrado" d="M46 50l8 7M40 60l10 5M38 71l10 3"/>
+  <path class="longe" d="M68 60h3v26h-3z"/>
+  ${g.peludo ? `<path class="detalhe" d="${mechas(74, 56, 10, 13, 12, 5)}"/>` : '<ellipse class="detalhe" cx="76" cy="56" rx="7" ry="11"/>'}
+  <path class="pata" d="M68 86a8 6 0 0 1 20 0z"/>
+  <g transform="translate(-22 -4)">${cabeca(g)}</g></g>`;
+const andando = g => `<g class="andando">
+  <path class="rabo" d="M24 46C8 42 16 24 6 12"/>${g.peludo ? `<path class="rabo cheio" d="${mechas(9, 24, 8, 20, 14, 5, -.25)}"/>` : ''}
+  <rect class="perna longe" x="38" y="54" width="9" height="32" rx="4.5"/><rect class="perna b longe" x="80" y="54" width="9" height="32" rx="4.5"/>
+  <rect class="pelo" x="18" y="34" width="76" height="31" rx="15.5"/>${g.peludo ? `<path class="pelo" d="${mechas(55, 51, 38, 17, 24, 6)}"/><path class="detalhe" d="${mechas(87, 51, 10, 12, 12, 5)}"/>` : ''}
+  <path class="tigrado" d="M34 36v11M46 35v13M58 35v13M70 35v11"/>
+  <rect class="perna b pata" x="26" y="54" width="9" height="32" rx="4.5"/><rect class="perna pata" x="70" y="54" width="9" height="32" rx="4.5"/>
+  ${cabeca(g)}</g>`;
+const cores = g => Object.entries({ ...NEUTRO, ...g.cores }).map(([k, v]) => `--${k}:${v}`).join(';');
+
+/* Árvore */
+const CORES_LUZ = ['#ffcd6b', '#ff7d78', '#9fd0ff', '#ffb3d1'];
+{
+  const camada = (topo, base, w, cor) => {
+    let d = `M200 ${topo}Q${200 + w * .32} ${base - (base - topo) * .3} ${200 + w} ${base}`;
+    const n = 6, l = 2 * w / n;
+    for (let i = 0; i < n; i++) d += `q${-l / 2} 26 ${-l} 0`;
+    return `<path d="${d}Q${200 - w * .32} ${base - (base - topo) * .3} 200 ${topo}z" fill="${cor}"/>`;
+  };
+  // fios de luz: [altura, meia largura, quantas luzes]
+  const fios = [[150, 26, 3], [198, 54, 5], [262, 46, 5], [312, 88, 8], [382, 64, 6], [438, 120, 10]];
+  let luzes = '', cordoes = '', k = 0;
+  for (const [y, w, n] of fios) {
+    cordoes += `<path d="M${200 - w} ${y}Q200 ${y + 40} ${200 + w} ${y}" fill="none" stroke="#174a3e" stroke-width="2"/>`;
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1), x = 200 - w + 2 * w * t, yy = y + 80 * t * (1 - t);
+      const cor = CORES_LUZ[k++ % 4];
+      luzes += `<g class="luz" style="--cor:${cor};--atraso:${-(k * .37 % 2.6)}s"><circle class="halo" cx="${x}" cy="${yy}" r="17" fill="url(#h${(k - 1) % 4})"/><circle class="bulbo" cx="${x}" cy="${yy}" r="5"/></g>`;
+    }
+  }
+  const halos = CORES_LUZ.map((c, i) => `<radialGradient id="h${i}"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+  $('#arvore').innerHTML = `<defs>${halos}</defs>
+    <path d="M178 460h44v100h-44z" fill="#55354f"/>
+    ${camada(250, 465, 180, '#1a5145')}${camada(160, 340, 136, '#1f5e4e')}${camada(66, 218, 90, '#266d5a')}
+    ${cordoes}${luzes}<g id="enfeites"></g>
+    <circle id="brilho" cx="200" cy="58" r="95" fill="url(#h0)"/>
+    <path id="estrela" d="m200 22 10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z"/>`;
+}
+const luzes = [...document.querySelectorAll('.luz')];
+// acende em ordem espalhada, não de cima para baixo (37 é primo, então passa por todas)
+const ordem = luzes.map((_, i) => luzes[i * 17 % luzes.length]);
+
+/* Monta os cartões */
+const gatosDe = p => p?.gatos || (p?.gato ? [p] : []);
+const imagem = (arq, alt) => `<img class="foto" src="fotos/${arq}" alt="${alt}">`;
+const paragrafos = t => t.map(p => `<p>${p}</p>`).join('');
+$('#historia').insertAdjacentHTML('beforeend',
+  historia.map((p, i) => `<article class="passo ${gatosDe(p).length ? 'gatinho' : ''}" data-i="${i}"><div class="etiqueta">
+    ${p.gato ? imagem(p.gato.toLowerCase() + '.jpg', p.gato) : p.foto ? imagem(p.foto, p.titulo) : ''}
+    <h2>${p.gato || p.titulo}</h2>${p.data ? `<p class="data">${p.data}</p>` : ''}${paragrafos(p.texto)}</div></article>`).join('') +
+  `<article class="passo"><div class="etiqueta"><h2>Do primeiro beijo até agora</h2><p id="contador" role="timer"></p><p>E eu ainda acho pouco.</p></div></article>
+   <article class="passo" id="carta"><div class="etiqueta">${paragrafos(carta)}</div></article>
+   <section id="fim" class="passo">${imagem('final.jpg', 'Nós dois')}<div><h2>Feliz Natal, Julieli</h2><p>De mim e dos ${historia.flatMap(gatosDe).length} gatos.</p></div></section>`);
+
+// foto que não existe: some do cartão, ou vira o desenho do gato
+document.querySelectorAll('.foto').forEach(img => {
+  const trocar = () => {
+    const p = historia[img.closest('.passo').dataset.i];
+    if (gatosDe(p).length) img.outerHTML = gatosDe(p).map(g => `<div class="retrato" style="${cores(g)}"><svg viewBox="0 -12 120 100" aria-hidden="true">${sentado(g)}</svg></div>`).join('');
+    else img.remove();
+  };
+  if (img.complete && !img.naturalWidth) trocar(); else img.onerror = trocar;
+});
+
+/* Gatos passeando */
+const gatos = [];
+const larguraGato = () => innerWidth >= 900 ? 88 : 62;
+function destino(g) {
+  const amigo = g.segue && gatos.find(o => o.nome === g.segue);
+  if (amigo) return amigo.x + (amigo.x > g.x ? -1 : 1) * larguraGato() * .7;
+  const r = $('#arvore').getBoundingClientRect(), raio = Math.min(innerWidth * .46, 380);
+  const meio = r.left + r.width / 2 - larguraGato() / 2;
+  return Math.max(4, Math.min(innerWidth - larguraGato() - 4, sorteio(meio - raio, meio + raio)));
+}
+function mostrarNome(g) {
+  g.el.classList.add('mostra');
+  clearTimeout(g.relogio);
+  g.relogio = setTimeout(() => g.el.classList.remove('mostra'), 4500);
+}
+function chegaGato(p) {
+  const i = gatos.length, fila = [2, 0, 3, 1][i % 4]; // 4 fileiras de profundidade
+  const el = document.createElement('button');
+  el.className = 'gato';
+  el.style.cssText = `${cores(p)};bottom:${34 - fila * 10}%;z-index:${fila}`;
+  el.setAttribute('aria-label', p.gato);
+  el.innerHTML = `<span class="nome">${p.gato}</span><svg viewBox="0 -12 120 100" aria-hidden="true">${andando(p)}${sentado(p)}</svg>`;
+  const g = { nome: p.gato, segue: p.segue, el, svg: el.querySelector('svg'), x: i % 2 ? innerWidth + 20 : -110, vel: sorteio(30, 48), pausa: 0 };
+  el.onclick = () => {
+    if (p.apelido) { const n = el.querySelector('.nome'); n.textContent = n.textContent === p.gato ? p.apelido : p.gato; }
+    mostrarNome(g);
+  };
+  g.alvo = destino(g);
+  if (calmo) { g.x = g.alvo; el.classList.add('parado'); el.style.transform = `translateX(${g.x}px)`; }
+  gatos.push(g);
+  $('#frente').append(el);
+  mostrarNome(g);
+}
+function moverGatos(agora, dt) {
+  for (const g of gatos) {
+    if (agora < g.pausa) continue;
+    if (g.pausa) { g.pausa = 0; g.alvo = destino(g); g.el.classList.remove('parado'); }
+    const falta = g.alvo - g.x, passo = g.vel * dt;
+    if (Math.abs(falta) <= passo) {
+      g.x = g.alvo; g.pausa = agora + sorteio(2500, 8000); g.el.classList.add('parado');
+    } else {
+      g.x += Math.sign(falta) * passo;
+      g.svg.style.transform = falta < 0 ? 'scaleX(-1)' : '';
+    }
+    g.el.style.transform = `translateX(${g.x}px)`;
+  }
+}
+
+/* Neve */
+const tela = $('#neve'), ctx = tela.getContext('2d');
+let flocos = [];
+function ajustar() {
+  tela.width = innerWidth; tela.height = innerHeight;
+  flocos = Array.from({ length: Math.min(110, innerWidth / 7) }, () => ({ x: sorteio(0, innerWidth), y: sorteio(0, innerHeight), r: sorteio(1, 3.2), f: sorteio(0, 6) }));
+}
+function nevar(t, dt) {
+  ctx.clearRect(0, 0, tela.width, tela.height);
+  ctx.fillStyle = '#e6ebfbcc';
+  ctx.beginPath();
+  for (const f of flocos) {
+    f.y += f.r * 16 * dt;
+    if (f.y > tela.height) f.y = -5;
+    const x = f.x + Math.sin(t / 1600 + f.f) * 14;
+    ctx.moveTo(x + f.r, f.y);
+    ctx.arc(x, f.y, f.r, 0, 7);
+  }
+  ctx.fill();
+}
+ajustar();
+let larguraAntes = innerWidth;
+// no celular a altura muda quando a barra do navegador some; só refaz se a largura mudar
+addEventListener('resize', () => { if (innerWidth !== larguraAntes) { larguraAntes = innerWidth; ajustar(); } });
+if (!calmo) {
+  let antes = performance.now();
+  requestAnimationFrame(function quadro(t) {
+    const dt = Math.max(0, Math.min(.05, (t - antes) / 1000)); antes = t;
+    nevar(t, dt); moverGatos(t, dt);
+    requestAnimationFrame(quadro);
+  });
+}
+
+/* Contador */
+function tempoDesde(inicio, agora) {
+  const aniversario = a => new Date(a, inicio.getMonth(), inicio.getDate(), inicio.getHours());
+  let ano = agora.getFullYear();
+  if (aniversario(ano) > agora) ano--;
+  const s = Math.floor((agora - aniversario(ano)) / 1000);
+  return [ano - inicio.getFullYear(), Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+}
+console.assert(tempoDesde(PRIMEIRO_BEIJO, new Date(2026, 10, 27, 21, 59, 59)).join() === '16,364,23,59,59', 'contador: véspera do aniversário');
+console.assert(tempoDesde(PRIMEIRO_BEIJO, new Date(2026, 11, 25, 0, 1, 5)).join() === '17,27,2,1,5', 'contador: Natal de 2026');
+const contar = () => {
+  const nomes = [['ano', 'anos'], ['dia', 'dias'], ['hora', 'horas'], ['minuto', 'minutos'], ['segundo', 'segundos']];
+  $('#contador').innerHTML = tempoDesde(PRIMEIRO_BEIJO, new Date()).map((n, i) => `<b>${n}</b> ${nomes[i][n === 1 ? 0 : 1]}`).join('<br>');
+};
+contar(); setInterval(contar, 1000);
+
+/* Carta sendo escrita: o texto já ocupa o lugar dele, só vai ganhando cor */
+const linhas = [...document.querySelectorAll('#carta p')].map(p => {
+  const texto = p.textContent;
+  p.innerHTML = '<span></span><span class="falta"></span>';
+  const [dita, falta] = p.children;
+  const ate = i => { const n = Math.max(0, i); dita.textContent = texto.slice(0, n); falta.textContent = texto.slice(n); };
+  ate(calmo ? texto.length : 0);
+  return { ate, tamanho: texto.length };
+});
+let escrita;
+function escrever() {
+  if (calmo || escrita) return;
+  let l = 0, n = 0;
+  escrita = setInterval(() => {
+    if (l === linhas.length) return clearInterval(escrita);
+    linhas[l].ate(++n);
+    if (n >= linhas[l].tamanho) { l++; n = -12; } // pausa entre parágrafos
+  }, 32);
+}
+$('#carta').onclick = () => { clearInterval(escrita); escrita = -1; linhas.forEach(l => l.ate(l.tamanho)); };
+
+/* Ao chegar em cada lembrança: acende luzes, chama gato, escreve carta */
+const passos = [...document.querySelectorAll('.passo')];
+let vistos = 0;
+const olheiro = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  // inclui os anteriores, caso alguém role rápido demais
+  for (const ate = passos.indexOf(e.target); vistos <= ate; vistos++) {
+    const el = passos[vistos], p = historia[el.dataset.i];
+    el.classList.add('visto');
+    gatosDe(p).forEach(chegaGato);
+    if (vistos === 0) $('#casinha').classList.add('acesa');
+    if (el.id === 'carta') escrever();
+    if (el.id === 'fim') document.documentElement.classList.add('completa');
+  }
+  ordem.slice(0, Math.round(luzes.length * vistos / passos.length)).forEach(l => l.classList.add('acesa'));
+}), { rootMargin: '0px 0px -34% 0px' });
+
+/* Cada foto vira um enfeite na árvore quando o cartão dela vai embora */
+// lugares na árvore (o desenho tem 400 x 560), de baixo para cima; a foto final fica embaixo da estrela
+const GALHOS = [[88, 440], [312, 440], [200, 448], [144, 442], [256, 442], [172, 386], [228, 386], [116, 322], [284, 322], [172, 322], [228, 322], [200, 262], [158, 200], [242, 200]];
+let porPendurar = [...document.querySelectorAll('.foto')], usados = 0;
+function pendurar(img) {
+  const final = img.closest('#fim'), lugar = final ? [200, 138] : GALHOS[usados++];
+  if (!lugar) return; // árvore cheia
+  const [x, y] = lugar, r = final ? 28 : 23, id = 'foto' + (final ? 'Final' : usados);
+  $('#enfeites').insertAdjacentHTML('beforeend', `<g class="enfeite" style="transform-origin:${x}px ${y - r - 12}px">
+    <clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
+    <path d="M${x} ${y - r - 12}v10" stroke="#ffcd6b" stroke-width="1.5"/><path d="M${x - 4} ${y - r - 5}h8v5h-8z" fill="#d99a35"/>
+    <image href="${img.getAttribute('src')}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+    <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffcd6b" stroke-width="2.5"/></g>`);
+  const enfeite = $('#enfeites').lastElementChild;
+  if (calmo) return enfeite.classList.add('preso');
+  const arv = $('#arvore').getBoundingClientRect(), k = arv.height / 560, de = img.getBoundingClientRect(), lado = 2 * r * k;
+  const cx = arv.left + x * k, cy = arv.top + y * k;
+  const dx = de.left + de.width / 2 - cx, dy = Math.max(0, de.top + de.height / 2) - cy;
+  const voo = new Image();
+  voo.src = img.src; voo.alt = ''; voo.className = 'voando';
+  voo.style.cssText = `left:${cx - lado / 2}px;top:${cy - lado / 2}px;width:${lado}px;height:${lado}px`;
+  document.body.append(voo);
+  voo.animate([
+    { transform: `translate(${dx}px, ${dy}px) scale(${de.width * .8 / lado})`, opacity: 0 },
+    { opacity: 1, offset: .2 },
+    { transform: `translate(${dx * .35}px, ${dy * .5 - 40}px) scale(2.2)`, offset: .65 },
+    { transform: 'none', opacity: 1 },
+  ], { duration: 1500, easing: 'ease-in-out' }).onfinish = () => { voo.remove(); enfeite.classList.add('preso'); };
+}
+addEventListener('scroll', () => {
+  const largo = innerWidth >= 900; // no computador a árvore fica ao lado, então a foto pode voar mais cedo
+  porPendurar = porPendurar.filter(img => {
+    if (!img.isConnected) return false; // foto que não existe na pasta
+    const base = (largo ? img : img.closest('.etiqueta') || img).getBoundingClientRect().bottom;
+    if (base > innerHeight * (largo ? .5 : .35)) return true;
+    pendurar(img);
+  });
+}, { passive: true });
+
+/* Abertura e música */
+const musica = $('#musica'), som = $('#som');
+const tocar = () => musica.play().catch(() => {});
+musica.onplay = musica.onpause = () => { som.textContent = musica.paused ? 'Tocar música' : 'Pausar música'; };
+som.onclick = () => musica.paused ? tocar() : musica.pause();
+history.scrollRestoration = 'manual';
+$('#presente').onclick = () => {
+  if (!document.documentElement.classList.contains('fechado')) return;
+  scrollTo(0, 0);
+  document.documentElement.classList.remove('fechado');
+  som.hidden = false;
+  tocar();
+  $('#inicio h1').focus({ preventScroll: true });
+  passos.forEach(p => olheiro.observe(p));
+};
+</script>
+</body>
+</html>
